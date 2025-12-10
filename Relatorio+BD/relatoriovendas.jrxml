@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="exemplo1" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7377bebe-1ab2-433c-a551-86a9893bfe5d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[select
+c.nome as nome_cliente,
+c.cidade as cidade_cliente,
+v.valor_total as vendas
+from escola_vendas.vendas v
+right join escola_vendas.clientes c on v.cliente_id = c.id]]>
+	</queryString>
+	<field name="nome_cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="clientes"/>
+	</field>
+	<field name="cidade_cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cidade"/>
+		<property name="com.jaspersoft.studio.field.label" value="cidade_cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="clientes"/>
+	</field>
+	<field name="vendas" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="valor_total"/>
+		<property name="com.jaspersoft.studio.field.label" value="vendas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vendas"/>
+	</field>
+	<variable name="Soma_cliente" class="java.lang.Integer" resetType="Group" resetGroup="Group1" calculation="Sum">
+		<variableExpression><![CDATA[$F{vendas}]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="soma_total" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{vendas}]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="cliente_com_maior_venda" class="java.lang.Integer" calculation="Highest">
+		<variableExpression><![CDATA[$V{Soma_cliente}]]></variableExpression>
+	</variable>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{nome_cliente}]]></groupExpression>
+		<groupFooter>
+			<band height="21">
+				<rectangle>
+					<reportElement mode="Opaque" x="190" y="0" width="130" height="20" backcolor="#FC746F" uuid="4e42092e-1088-48d4-96c0-507f49ea773e">
+						<printWhenExpression><![CDATA[$F{vendas}==null]]></printWhenExpression>
+					</reportElement>
+				</rectangle>
+				<textField>
+					<reportElement x="90" y="0" width="100" height="20" uuid="64468a0e-f869-4421-800c-8748b6d97153">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf6cb0cf-a848-41f6-94a2-bb76cf240bfb"/>
+					</reportElement>
+					<box leftPadding="5">
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cidade_cliente}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="-10" y="0" width="100" height="20" uuid="328d1dc6-14d0-4a36-a62f-4cb0f38036c7">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="96f477e1-363f-45a7-83dc-acd0687c2d8e"/>
+					</reportElement>
+					<box leftPadding="5">
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					</box>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{nome_cliente}]]></textFieldExpression>
+				</textField>
+				<rectangle>
+					<reportElement mode="Opaque" x="190" y="0" width="130" height="20" backcolor="#72ED8F" uuid="69ab8782-4b28-49c4-8e68-b09ab23a23d2">
+						<printWhenExpression><![CDATA[$V{Soma_cliente} == $V{cliente_com_maior_venda}]]></printWhenExpression>
+					</reportElement>
+				</rectangle>
+				<textField pattern="¤#,##0.00;¤-#,##0.00">
+					<reportElement mode="Transparent" x="190" y="0" width="130" height="20" uuid="75ceb6de-7b09-4461-bc13-f85f1e8a5b04"/>
+					<box leftPadding="5">
+						<pen lineWidth="0.5" lineColor="#7494F2"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#496DD1"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#496DD1"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#496DD1"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#496DD1"/>
+					</box>
+					<textFieldExpression><![CDATA[$V{Soma_cliente} == null ?"Sem compras":$V{Soma_cliente}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="-30" y="10" width="605" height="40" uuid="def5d1a7-9d3e-41a5-ba10-fc79b8886d58"/>
+				<box topPadding="8" bottomPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Relatório de vendas]]></text>
+			</staticText>
+			<image>
+				<reportElement x="150" y="15" width="30" height="30" uuid="e2c7648f-7f61-4b7b-ae22-2f2efc2d4777"/>
+				<imageExpression><![CDATA["cPMd9OGg_400x400.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="-10" y="12" width="100" height="22" backcolor="#7FB0FA" uuid="1ce573a3-be1f-464d-88f5-d8b3f100f4e1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="96f477e1-363f-45a7-83dc-acd0687c2d8e"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="90" y="12" width="100" height="22" backcolor="#7FB0FA" uuid="d8ae23f8-b3fa-4d9b-b5c4-bf451815adc6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf6cb0cf-a848-41f6-94a2-bb76cf240bfb"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[cidade]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="190" y="12" width="130" height="22" backcolor="#7FB0FA" uuid="b824c95e-dc2d-40b7-b325-7ff2098b62b7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="256aa9ac-d561-4271-afdf-52a005af9f03"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#496DD1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[valor por cliente]]></text>
+			</staticText>
+			<ellipse>
+				<reportElement mode="Opaque" x="400" y="32" width="23" height="21" backcolor="#72ED8F" uuid="86ea3fff-dd15-45c5-a645-16b40404664b"/>
+			</ellipse>
+			<ellipse>
+				<reportElement mode="Opaque" x="520" y="32" width="23" height="21" backcolor="#FC746F" uuid="7e1a20fd-4347-46c2-a34a-978c7b861bfd"/>
+			</ellipse>
+			<textField hyperlinkType="Reference">
+				<reportElement x="440" y="0" width="63" height="19" uuid="16f8590e-148e-433a-9611-cce068bdb538"/>
+				<textFieldExpression><![CDATA["SUMÁRIO"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="360" y="19" width="123" height="13" forecolor="#1D8537" uuid="9cd72820-2711-4e47-9588-bb67d6267d8b"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Cliente com maior gasto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="480" y="19" width="105" height="13" forecolor="#FC746F" uuid="69de044a-bb50-48f1-b476-a8caceaa2fa1"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Cliente sem compras]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<pageFooter>
+		<band height="63" splitType="Stretch">
+			<textField>
+				<reportElement x="150" y="5" width="100" height="30" uuid="7bbe8a6c-9764-4b19-9b70-4b8cd25a732a"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="250" y="5" width="100" height="30" uuid="4affd3e2-d192-44c7-b141-a83db5f59b8e"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" de " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-24" y="32" width="600" height="1" uuid="3cad5245-3fb1-42bf-b5cc-963e24ce2bae">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<textField pattern="dd MMMM &apos;de&apos; y ">
+				<reportElement x="410" y="21" width="100" height="20" uuid="33c11865-98d4-4690-81ab-782bb621f9c1"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="510" y="10" width="60" height="26" uuid="86c9ac5c-71a2-4ac8-8514-cf09baa0c0a6"/>
+				<imageExpression><![CDATA["HOWLER_logo.png"]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="-23" y="0" width="600" height="1" uuid="37223df4-4a2b-4c74-bbc0-9ae5131459af">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<image>
+				<reportElement x="-20" y="14" width="36" height="18" uuid="b31265ed-8331-4d1f-83f4-569888d1d178"/>
+				<imageExpression><![CDATA["png-clipart-github-full-logo-tech-companies.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="9" y="21" width="134" height="16" uuid="1e677fa1-d58c-4eef-b650-f6a30ef3c286"/>
+				<text><![CDATA[https://github.com/arthur37u]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="190" y="1" width="130" height="18" backcolor="#7FB0FA" uuid="ea885ec1-f878-4339-97e5-b4fd0e61bf3e"/>
+				<box>
+					<pen lineWidth="0.0" lineColor="#505AE6"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#505AE6"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#505AE6"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#505AE6"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#505AE6"/>
+				</box>
+				<text><![CDATA[vendas totais]]></text>
+			</staticText>
+			<textField pattern="¤#,##0.00#;¤-#,##0.00#">
+				<reportElement x="190" y="19" width="130" height="20" uuid="f86a688e-3b28-48e8-8003-ac9a14fe1b52"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#416EE8"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#416EE8"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#416EE8"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#416EE8"/>
+				</box>
+				<textFieldExpression><![CDATA[$V{soma_total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
